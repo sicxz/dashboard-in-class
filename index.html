@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab | Personal Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1 id="greeting">Good afternoon</h1>
+                <div class="actions">
+                    <button id="add-category-btn" class="btn btn-secondary">Add Category</button>
+                    <button id="add-link-btn" class="btn btn-primary">Add Link</button>
+                </div>
+            </div>
+            <div id="search-container">
+                <input type="text" id="search-input" placeholder="Search links..." autocomplete="off">
+            </div>
+        </header>
+
+        <main id="categories-grid">
+            <!-- Categories and links will be rendered here -->
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="hidden">
+        <!-- Add/Edit Category Modal -->
+        <div id="category-modal" class="modal hidden">
+            <h2 id="category-modal-title">Add Category</h2>
+            <form id="category-form">
+                <input type="hidden" id="category-id">
+                <div class="form-group">
+                    <label for="category-name">Name</label>
+                    <input type="text" id="category-name" required placeholder="e.g., Work, Social, Tools">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Category</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add/Edit Link Modal -->
+        <div id="link-modal" class="modal hidden">
+            <h2 id="link-modal-title">Add Link</h2>
+            <form id="link-form">
+                <input type="hidden" id="link-id">
+                <div class="form-group">
+                    <label for="link-title">Name</label>
+                    <input type="text" id="link-title" required placeholder="e.g., GitHub">
+                </div>
+                <div class="form-group">
+                    <label for="link-url">URL</label>
+                    <input type="url" id="link-url" required placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                    <label for="link-category">Category</label>
+                    <select id="link-category" required>
+                        <!-- Categories will be populated here -->
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Link</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Delete Confirmation Modal -->
+        <div id="delete-modal" class="modal hidden">
+            <h2>Delete Everything?</h2>
+            <p>Are you sure you want to delete <span id="delete-item-name"></span>? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost cancel-btn">Cancel</button>
+                <button id="confirm-delete-btn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
